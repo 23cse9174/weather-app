@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App (Offline)</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Weather App</h2>
+        <input type="text" id="city" placeholder="Enter city name">
+        <br>
+        <button onclick="getWeather()">Get Weather</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function getWeather() {
+            let city = document.getElementById("city").value;
+
+            if (city === "") {
+                document.getElementById("result").innerHTML =
+                    "Please enter a city name";
+                return;
+            }
+
+            // Static (offline) weather data
+            document.getElementById("result").innerHTML = `
+                <h3>${city}</h3>
+                <p>🌡 Temperature: 30 °C</p>
+                <p>☁ Weather: Clear Sky</p>
+                <p>💧 Humidity: 60%</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
